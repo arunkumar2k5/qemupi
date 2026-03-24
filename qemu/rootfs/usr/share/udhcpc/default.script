@@ -1,0 +1,16 @@
+#!/bin/sh
+#
+# udhcpc hook script — called by udhcpc when a lease is obtained or released.
+# Configures the network interface based on the DHCP response.
+
+case "$1" in
+deconfig)
+    busybox ifconfig $interface 0.0.0.0
+    ;;
+
+renew|bound)
+    busybox ifconfig $interface $ip netmask $subnet up
+    busybox route add default gw $router
+    echo "nameserver $dns" > /etc/resolv.conf
+    ;;
+esac

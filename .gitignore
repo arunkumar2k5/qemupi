@@ -1,0 +1,35 @@
+# Kernel and rootfs binaries — build these yourself (see docs/BUILD.md)
+*.cpio.gz
+Image
+Image-virt
+Image.gz
+*.tar.xz
+*.tar.bz2
+
+# Linux kernel build artifacts
+linux-*/
+busybox-*/
+
+# u-boot source tree (large)
+u-boot/
+
+# QEMU runtime files
+/tmp/qemu-serial.sock
+/tmp/qemu-stderr.log
+/tmp/qemu.pid
+/tmp/qemu_talk.py
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+venv/
+
+# Editor
+.vscode/
+*.swp
+*~
+
+# macOS
+.DS_Store

@@ -1,0 +1,23 @@
+#!/bin/sh
+#
+# init — minimal init script for QEMU ARM Cortex-A53 rootfs
+#
+# Mounts essential filesystems, starts DHCP in background (non-blocking),
+# then drops to a BusyBox shell.
+#
+# Key: udhcpc -b runs in background so the shell appears immediately
+# even if the network cable is unplugged or DHCP is slow.
+
+mount -t proc none /proc
+mount -t sysfs none /sys
+
+echo
+echo "================================="
+echo "  qemupi — ARM Cortex-A53 QEMU  "
+echo "================================="
+echo
+
+busybox ifconfig eth0 up
+busybox udhcpc -b -i eth0 -s /usr/share/udhcpc/default.script
+
+exec /bin/sh
